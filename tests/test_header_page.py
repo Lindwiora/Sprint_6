@@ -1,4 +1,3 @@
-import time
 import allure
 import pytest
 
@@ -31,7 +30,7 @@ class TestMainPage:
         dzen_page = DzenPage(driver)
         header_page.yandex_logo_click()
         header_page.go_to_new_tab()
-        time.sleep(15)
+        header_page.wait_for_url_to_be(Urls.DZEN_URL)
         current_url = header_page.get_current_url()
         assert current_url == Urls.DZEN_URL and dzen_page.check_element_main_button()
 

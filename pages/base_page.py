@@ -4,6 +4,8 @@ from selenium.webdriver.support.wait import WebDriverWait
 
 class BasePage:
 
+    DEFAULT_TIMEOUT = 10
+
     def __init__(self, driver):
         self.driver = driver
 
@@ -12,10 +14,22 @@ class BasePage:
         return self.driver.current_url
 
     # Ожидание отображения локатора
-    def find_and_wait_locator(self, locator):
-        return WebDriverWait(self.driver, 10).until(
+    def find_and_wait_locator(self, locator, timeout=DEFAULT_TIMEOUT):
+        return WebDriverWait(self.driver, timeout).until(
             EC.visibility_of_element_located(locator)
-            )
+        )
+
+    # Ожидание присутствия локатора в DOM
+    def wait_for_element_located(self, locator, timeout=DEFAULT_TIMEOUT):
+        return WebDriverWait(self.driver, timeout).until(
+            EC.presence_of_element_located(locator)
+        )
+
+    # Ожидание, пока URL текущей вкладки не станет равен ожидаемому
+    def wait_for_url_to_be(self, expected_url, timeout=DEFAULT_TIMEOUT):
+        return WebDriverWait(self.driver, timeout).until(
+            EC.url_to_be(expected_url)
+        )
 
     # Клик по кнопке
     def click_button(self, locator):
